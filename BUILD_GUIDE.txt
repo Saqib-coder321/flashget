@@ -1,0 +1,72 @@
+=====================================================
+  FLASHGET DOWNLOADER — COMPLETE BUILD GUIDE
+=====================================================
+
+WHAT YOU'LL BUILD
+-----------------
+  flashget.exe        → portable Windows downloader app
+  extension/          → Chrome extension folder (load once)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1 — Install dependencies
+Open Command Prompt and run:
+
+  py -m pip install requests pyinstaller
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 2 — Navigate to the flashget folder
+(wherever you saved it, e.g. Desktop)
+
+  cd %USERPROFILE%\Desktop\flashget
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 3 — Build the .exe
+
+  py -m PyInstaller --onefile --windowed --name "FlashGet" main.py
+
+Your .exe appears in:  flashget\dist\FlashGet.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 4 — Install Chrome Extension (one time only)
+
+  1. Open Chrome
+  2. Go to:  chrome://extensions
+  3. Turn ON "Developer mode" (toggle, top-right)
+  4. Click "Load unpacked"
+  5. Select the "extension" folder
+  6. FlashGet icon appears in Chrome toolbar ✔
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HOW TO USE
+----------
+  • Open FlashGet.exe first (keep it running)
+  • Paste any URL in the app → ADD
+  • OR right-click any link in Chrome → "Download with FlashGet"
+  • OR click the FlashGet toolbar icon → paste URL
+  • Pause / Resume / Cancel each download
+  • All downloads survive PC shutdown — resume automatically
+  • History tab shows completed files with "Open folder" button
+
+FEATURES
+--------
+  ✔ Download anything (files, videos, audio, zips, etc.)
+  ✔ Pause & Resume (even after PC restart)
+  ✔ Multiple simultaneous downloads
+  ✔ Download history
+  ✔ Custom save directory
+  ✔ Chrome extension integration
+  ✔ Resume after network drop or shutdown
+
+TROUBLESHOOTING
+---------------
+  • "requests not found" → py -m pip install requests
+  • Extension says "FlashGet not running" → open FlashGet.exe first
+  • Windows Defender warning → click "More info" → "Run anyway"
+  • Download won't resume → delete the partial file and restart
+
+=====================================================
